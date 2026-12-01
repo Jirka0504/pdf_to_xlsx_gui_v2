@@ -1,8 +1,9 @@
-name: Build PDF to XLSX EXE
+name: Build PDF to XLSX GUI v6
 
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -22,11 +23,14 @@ jobs:
           pip install -r requirements.txt
           pip install pyinstaller
 
+      - name: Check Python syntax
+        run: python -m py_compile pdf_to_xlsx_gui_v6.py
+
       - name: Build EXE
-        run: pyinstaller --onefile --noconsole pdf_to_xlsx_gui_v5.py
+        run: pyinstaller --onefile --noconsole pdf_to_xlsx_gui_v6.py
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: pdf-to-xlsx-gui
-          path: dist/pdf_to_xlsx_gui_v5.exe
+          name: pdf-to-xlsx-gui-v6
+          path: dist/pdf_to_xlsx_gui_v6.exe
