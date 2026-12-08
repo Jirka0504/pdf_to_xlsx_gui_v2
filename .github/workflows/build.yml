@@ -24,13 +24,13 @@ jobs:
           pip install pyinstaller
 
       - name: Check Python syntax
-        run: python -m py_compile pdf_to_xlsx_gui_v7.py
+        run: python -m py_compile pdf_to_xlsx_gui_v8.py
 
       - name: Build EXE
-        run: pyinstaller --onefile --noconsole pdf_to_xlsx_gui_v7.py
+        run: pyinstaller --onefile --noconsole pdf_to_xlsx_gui_v8.py
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: pdf-to-xlsx-gui-v7
-          path: dist/pdf_to_xlsx_gui_v7.exe
+          name: pdf-to-xlsx-gui-v8
+          path: dist/pdf_to_xlsx_gui_v8.exe
